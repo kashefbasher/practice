@@ -96,11 +96,7 @@ public class Algos {
     static void longestString() {
 
         String string = "axcvxyzabcdopz";
-        int[] ints = new int[string.length()];
-
-        for(int i=0; i<string.length(); i++) {
-            ints[i] = (int)string.charAt(i);
-        }
+        int[] ints = string.chars().toArray();
 
         List<Integer> n = new ArrayList<>();
         Map<Integer, List<Integer>> map = new HashMap<>();
@@ -122,7 +118,7 @@ public class Algos {
             }
         }
 
-        Integer max = map.keySet().stream().max((x,y)-> x.compareTo(y)).get();
+        Integer max = map.keySet().stream().max(Comparator.reverseOrder()).get();
 
         map.get(max).forEach(v-> System.out.print(((char)v.intValue()) +" "));
 
@@ -133,7 +129,7 @@ public class Algos {
     void missingNumber() {
 
         int[] arr = {2,4,5,7};
-
+        Arrays.sort(arr);
         for(int i=0; i<arr.length-1;i++) {
 
             if(arr[i]+1 != arr[i+1]) {
@@ -142,15 +138,49 @@ public class Algos {
         }
     }
 
+    private void longestPreFix() {
+
+        String[] strs =  {"flower","flow","flight"};
+        java.util.Arrays.sort(strs);
+        StringBuilder prefix = new StringBuilder();
+        char[] a = strs[0].toCharArray();
+        char[] b = strs[strs.length-1].toCharArray();
+
+        for(int i=0;i<a.length;i++) {
+
+            if(a[i] == b[i]){
+                prefix.append(String.valueOf(a[i]));
+            } else {
+                break;
+            }
+        }
+
+        System.out.println(prefix.toString());
+    }
+
+    void reverseString() {
+        String string = "java";
+        char ch[] = string.toCharArray();
+        int left = 0;
+        int right = ch.length-1;
+
+        while (left<right) {
+
+            char temp = ch[left];
+            ch[left] = ch[right];
+            ch[right] = temp;
+            left++;
+            right--;
+        }
+
+        for (int i=0; i< ch.length; i++) {
+            System.out.print(ch[i]);
+        }
+    }
+
     public static void main(String[] args) {
 
         Algos algos = new Algos();
-        algos.sumNumbers();
         algos.sumElements();
-        algos.sortElements();
-        System.out.println(algos.isPrime(3));
-        System.out.print(algos.lengthOfLIS());
-        algos.missingNumber();
-        longestString();
     }
 }

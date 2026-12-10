@@ -3,10 +3,13 @@ package com.stream;
 import com.vo.Employee;
 
 import java.util.*;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 import java.util.function.Function;
 import java.util.logging.Logger;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
+import java.util.stream.Stream;
 
 public class JStream {
 
@@ -109,7 +112,6 @@ public class JStream {
 
         int[] arr = {3,2,4,1,9,8,7,6};
         int sum = IntStream.of(arr).boxed().sorted(Comparator.reverseOrder()).limit(4).mapToInt(Integer::intValue).sum();
-
         System.out.println("Sum "+sum);
     }
 
@@ -127,7 +129,65 @@ public class JStream {
         System.out.println("duplicates : "+duplicates); // Output: [apple, banana]
     }
 
-    public static void main(String[] args) {
+    public void thenComparing() {
+        String[] names = {"John", "Alex", "Bob", "David", "Amy", "Tom", "Adam"};
+        ArrayList<String> arrayList = Stream.of(names).sorted(Comparator.comparing(String::length)
+                .thenComparing(Comparator.naturalOrder())).collect(Collectors.toCollection(ArrayList<String>::new));
+        names = arrayList.toArray(new String[names.length]);
+
+        for (String n : names) {
+            System.out.println(n);
+        }
+    }
+    public void vThreads() throws InterruptedException {
+
+        System.out.println("vThreads()");
+
+        Runnable r1 = () -> {System.out.println("v1...");};
+        Runnable r2 = () -> {System.out.println("v2...");};
+        Runnable r3 = () -> {System.out.println("v3...");};
+
+//        Thread.ofVirtual().name("v1").start(r1);
+//        Thread.startVirtualThread(r2).start();
+
+//        Thread.Builder builder = Thread.ofVirtual().name("Builder Thread");
+//        Thread t = builder.start(r3);
+//        t.join();
+//
+//        ExecutorService es = Executors.newVirtualThreadPerTaskExecutor();
+//        for (int i=0; i<6;i++) {
+//            es.submit(r2);
+//        }        Thread.Builder builder = Thread.ofVirtual().name("Builder Thread");
+//        Thread t = builder.start(r3);
+//        t.join();
+//
+//        ExecutorService es = Executors.newVirtualThreadPerTaskExecutor();
+//        for (int i=0; i<6;i++) {
+//            es.submit(r2);
+//        }
+    }
+
+    public static int solution() {
+        System.out.println("solution()");
+        int[] A = {1, 3, 6, 4, 1, 2};
+        List<Integer> v= new ArrayList<>(0);
+
+        for(int i=0; i<A.length; i++) {
+            v.add(Integer.valueOf(i));
+        }
+
+        for(int i=0; i<A.length-1; i++) {
+
+            if((A[i+1] - A[i])-1 != 1 && !v.contains(A[i]+1)) {
+                return (A[i]+1);
+            }
+        }
+
+        return 0;
+
+    }
+
+    public static void main(String[] args) throws InterruptedException {
         JStream stream = new JStream();
         stream.sort();
         stream.groupBy();
@@ -139,5 +199,7 @@ public class JStream {
         stream.flatMap();
         stream.topFourSum();
         stream.duplicateFinder();
+        stream.vThreads();
+        System.out.println(stream.solution());
     }
 }

@@ -12,7 +12,7 @@ public class OOP_ISSUE {
 class Parent {
     Parent() {
         // Dangerous! This method can be overridden by a subclass.
-//        printValue();
+        printValue();
     }
 
     void printValue() {

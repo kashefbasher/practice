@@ -20,7 +20,7 @@ like WeakHashMap, where the entry should not prevent the key from being reclaime
         //But, it will be garbage collected only when JVM needs memory.
 
         g = null;
-
+        System.out.println(g);
         // You can retrieve back the object which has been weakly referenced.
         // It successfully calls the method.
         g = weakref.get();
